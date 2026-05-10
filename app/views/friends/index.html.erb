@@ -1,0 +1,34 @@
+
+<% if user_signed_in? %>
+
+  <% content_for :title, "Friends" %>
+
+  <div id="friends" class="overflow-x-auto rounded-box border border-base-content/5 bg-base-100">
+    <table class="table">
+      <!-- head -->
+      <thead class="bg-base-200">
+      <tr>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>User ID</th>
+        <th></th>
+        <th></th>
+      </tr>
+      </thead>
+      <tbody>
+      <% @friends.each do |friend| %>
+        <%= render friend %>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mt-8 w-full flex justify-center">
+    <%= link_to "New friend", new_friend_path, class: "btn btn-soft btn-success" %>
+  </div>
+
+<% else %>
+
+<% end %>

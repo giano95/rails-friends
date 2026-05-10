@@ -1,0 +1,97 @@
+<%# locals: (f:, title:, email:, password:, password_confirmation: nil, current_password: nil, remember_me: nil) -%>
+
+<div class="card p-8 bg-base-200 shadow-sm ">
+
+  <div class="card-body flex flex-col items-center gap-4">
+
+    <h2 class="card-title text-2xl font-mono font-bold">
+      <%= title %>
+    </h2>
+
+    <div class="field">
+      <p><%= f.label email, class: "text-sm font-bold" %></p>
+      <label class="input validator mt-2 w-128">
+        <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none" stroke="currentColor">
+            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </g>
+        </svg>
+        <%= f.email_field email, autofocus: true, autocomplete: "email", type: "email", placeholder: "mail@site.com"%>
+      </label>
+      <div class="validator-hint hidden">Enter valid email address</div>
+    </div>
+
+    <div class="field">
+      <p>
+        <%= f.label password, class: "text-sm font-bold" %>
+        <% if local_assigns[:current_password] %>
+          <i>(leave blank if you don't want to change it)</i>
+        <% end %>
+      </p>
+      <label class="input validator mt-2 w-128">
+        <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none" stroke="currentColor">
+            <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path>
+            <circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle>
+          </g>
+        </svg>
+        <%= f.password_field password,
+                             autocomplete: (local_assigns[:current_password] ? "new-password" : "current-password"),
+                             type: "password",
+                             placeholder: "Password"%>
+      </label>
+      <% if @minimum_password_length %>
+        <div class="validator-hint hidden">
+          <em><%= @minimum_password_length %> characters minimum</em>
+        </div>
+      <% end %>
+    </div>
+
+    <% if local_assigns[:password_confirmation] %>
+      <div class="field">
+        <p><%= f.label password_confirmation, class: "text-sm font-bold" %></p>
+        <label class="input validator mt-2 w-128">
+          <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none" stroke="currentColor">
+              <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path>
+              <circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle>
+            </g>
+          </svg>
+          <%= f.password_field password_confirmation,
+                               autocomplete: (local_assigns[:current_password] ? "new-password" : "current-password"),
+                               type: "password",
+                               placeholder: "Password"%>
+        </label>
+      </div>
+    <% end %>
+
+    <% if local_assigns[:current_password] %>
+      <div class="field">
+        <p><%= f.label current_password, class: "text-sm font-bold" %><i>(needed to confirm your changes)</i></p>
+        <label class="input validator mt-2 w-128">
+          <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none" stroke="currentColor">
+              <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path>
+              <circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle>
+            </g>
+          </svg>
+          <%= f.password_field current_password, autocomplete: "current-password", type: "password", placeholder: "Password"%>
+        </label>
+      </div>
+    <% end %>
+
+    <% if devise_mapping.rememberable?  && controller_name == 'sessions' && local_assigns[:remember_me]%>
+      <div class="field w-128 align-middle">
+        <p>
+          <%= f.check_box remember_me, class: "checkbox mr-2" %>
+          <%= f.label remember_me , class: "text-sm text-base-content/75"%>
+        </p>
+      </div>
+    <% end %>
+
+    <%= f.submit title, class: "btn btn-soft w-128 btn-primary" %>
+
+  </div>
+
+</div>

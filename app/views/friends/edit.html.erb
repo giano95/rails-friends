@@ -1,0 +1,11 @@
+<div class="flex flex-col items-center gap-0">
+
+  <% content_for :title, "Editing friend" %>
+
+  <%= render "form", friend: @friend %>
+
+  <br>
+
+  <%= link_to "Back", @friend, class: "btn btn-soft btn-wide btn-warning"%>
+
+</div>

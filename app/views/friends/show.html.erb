@@ -1,0 +1,24 @@
+
+<div class="card card-side bg-base-200 shadow-sm">
+  <figure>
+    <img
+      src="https://img.daisyui.com/images/stock/photo-1635805737707-575885ab0820.webp"
+      alt="Movie" />
+  </figure>
+  <div class="card-body">
+    <h1 class="card-title font-mono text-2xl font-bold pb-5"><%= @friend.first_name %> <%= @friend.last_name %></h1>
+    <p>
+      <strong>Email: </strong><%= @friend.email %>
+      <br>
+      <strong>Phone: </strong><%= @friend.phone %>
+    </p>
+    <div class="card-actions justify-end">
+      <%= link_to "Edit", edit_friend_path(@friend), class: "btn btn-soft btn-success" %>
+      <%= button_to "Destroy", @friend, method: :delete, form_class: "btn btn-soft btn-error" %>
+    </div>
+  </div>
+</div>
+
+<div class="mt-8 w-full flex justify-center">
+  <%= link_to "Back to friends", friends_path, class: "btn btn-soft btn-warning" %>
+</div>

@@ -1,0 +1,38 @@
+<!--<h2>Edit <%#= resource_name.to_s.humanize %></h2>-->
+
+<div class="flex flex-col items-center gap-8">
+
+  <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
+
+    <%= render "devise/shared/error_messages", resource: resource %>
+    <%= render "devise/shared/form",
+               f: f,
+               title: "Edit User",
+               email: :email,
+               password: :password,
+               password_confirmation: :password_confirmation,
+               current_password: :current_password
+    %>
+
+  <% end %>
+
+  <div class="card p-8 bg-base-200 shadow-sm ">
+    <div class="card-body flex flex-col items-center gap-4">
+      <h2 class="card-title text-2xl font-mono font-bold">
+        Cancel User
+      </h2>
+
+      <p class="w-128 text-clip">Are you sure you wanna cancel this registration? This action it's not reversable, once deleted your friends cannot be restored</p>
+
+      <%= button_to "Cancel",
+                    registration_path(resource_name),
+                    data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" },
+                    method: :delete,
+                    class: "btn btn-soft w-128 btn-error"%>
+    </div>
+  </div>
+
+  <div class="text-center text-md mb-8">
+    <p><%= link_to "Back", :back %></p>
+  </div>
+</div>

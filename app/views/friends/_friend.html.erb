@@ -1,0 +1,9 @@
+<tr id="<%= dom_id friend %>">
+  <td><%= friend.first_name %></td>
+  <td><%= friend.last_name %></td>
+  <td><%= friend.email %></td>
+  <td><%= friend.phone %></td>
+  <td><%= friend.user_id %></td>
+  <td><%= link_to "Show this friend", friend, class: "badge badge-soft badge-info" %></td>
+  <td><%= button_to "Destroy", friend, method: :delete, form_class: "badge badge-soft badge-error" %></td>
+</tr>

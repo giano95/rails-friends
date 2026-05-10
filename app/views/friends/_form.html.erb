@@ -1,0 +1,41 @@
+<%= form_with(model: friend, html: { class: "flex flex-col items-center gap-4" }) do |form| %>
+  <% if friend.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(friend.errors.count, "error") %> prohibited this friend from being saved:</h2>
+
+      <ul>
+        <% friend.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <fieldset class="fieldset w-128">
+    <%= form.label :first_name, class: "fieldset-legend text-xs font-bold", style: "display: block" %>
+    <%= form.text_field :first_name, class: "input validator w-full", placeholder: "Mario" %>
+  </fieldset>
+
+  <fieldset class="fieldset w-128">
+    <%= form.label :last_name, class: "fieldset-legend text-xs font-bold", style: "display: block" %>
+    <%= form.text_field :last_name, class: "input validator w-full", placeholder: "Rossi" %>
+  </fieldset>
+
+  <fieldset class="fieldset w-128">
+    <%= form.label :email, class: "fieldset-legend text-xs font-bold", style: "display: block" %>
+    <%= form.email_field :email, class: "input validator w-full", placeholder: "mariorossi@gmail.com" %>
+  </fieldset>
+
+  <fieldset class="fieldset w-128">
+    <%= form.label :phone, class: "fieldset-legend text-xs font-bold", style: "display: block" %>
+    <%= form.text_field :phone, class: "input validator w-full", placeholder: "+393334445555" %>
+  </fieldset>
+
+  <fieldset class="fieldset w-128">
+    <%= form.label :user_id, class: "hidden" %>
+    <%= form.number_field :user_id, id: :friend_user_id, type: :hidden, value: current_user.id %>
+  </fieldset>
+
+  <%= form.submit class: "btn btn-soft btn-wide btn-primary mt-6" %>
+
+<% end %>

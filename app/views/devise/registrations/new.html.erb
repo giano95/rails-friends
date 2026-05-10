@@ -1,0 +1,20 @@
+
+<%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+
+  <%= render "devise/shared/error_messages", resource: resource %>
+
+  <div class="flex flex-col items-center">
+    <%= render "devise/shared/form",
+               f: f,
+               title: "Sign Up",
+               email: :email,
+               password: :password,
+               password_confirmation: :password_confirmation
+    %>
+  </div>
+
+  <div class="items-center text-center text-md mt-4">
+    <%= render "devise/shared/links" %>
+  </div>
+
+<% end %>
