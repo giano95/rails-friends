@@ -66,4 +66,4 @@ group :test do
 end
 
 # Flexible authentication solution for Rails with Warden
-gem "devise", "~> 5.0", ">= 5.0.3"
+gem "devise", "~> 5.0"
